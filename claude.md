@@ -358,7 +358,6 @@ sqlite3 db/cc-switch.db "SELECT COUNT(*) FROM skills;"
 - Input validation for all request bodies and parameters
 - SQL injection prevention using parameterized queries
 - Rate limiting to prevent abuse
-- Proper authentication/authorization if required in future
 
 ## Backend API Testing Strategy
 
@@ -506,8 +505,7 @@ To ensure strict adherence to the plan:
 3. 前端组件开发与集成 (Frontend components development and integration)
 4. 整体功能测试与调试 (Overall functionality testing and debugging)
 5. 错误处理与日志记录完善 (Error handling and logging enhancement)
-6. 用户认证与授权实现 (User authentication and authorization implementation)
-7. 自动化测试流程建立 (Automated testing pipeline setup)
+6. 自动化测试流程建立 (Automated testing pipeline setup)
 
 ## Git Commit Guidelines
 
