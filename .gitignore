@@ -3,6 +3,12 @@ node_modules/
 dist/
 build/
 
+# Database - ignore all db files completely
+*.db
+*.db-shm
+*.db-wal
+*.db-journal
+
 # Environment variables
 .env
 .env.local
@@ -46,13 +52,6 @@ Thumbs.db
 
 # Processed files
 public/build/
-
-# Database - keep main DB file but ignore temporary files
-*.db
-!cc-switch.db
-*.db-shm
-*.db-wal
-*.db-journal
 
 # Ignore Claude and Agents specific directories
 .claude/
