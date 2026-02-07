@@ -269,8 +269,8 @@ Following SQLite Database Expert skill best practices:
 
 ### 1. Backend API Testing
 ```bash
-# Start backend server
-npm run server
+# Start backend server (using pnpm workspace filter)
+pnpm --filter=@backend/server dev
 
 # Test endpoints with curl or Postman
 curl http://localhost:3001/api/skills
@@ -280,7 +280,7 @@ curl http://localhost:3001/api/skills/:id
 ### 2. Frontend Testing
 ```bash
 # Start both servers concurrently
-npm run dev
+pnpm dev
 
 # Open browser to http://localhost:5173
 # Verify the following functionality:
@@ -490,12 +490,63 @@ The monorepo structure enables code sharing between frontend and backend, partic
 - Streamlined development workflow with shared tooling
 - Atomic commits affecting multiple packages
 
+## pnpm Workspace Commands
+
+This project uses pnpm workspaces for monorepo management. Use the following commands:
+
+### Running Development Servers
+
+**Backend only:**
+```bash
+pnpm --filter=@backend/server dev
+```
+
+**Frontend only:**
+```bash
+pnpm --filter=@frontend/app dev
+```
+
+**Both servers concurrently (recommended):**
+```bash
+pnpm dev
+```
+
+### Package Management
+
+**Install dependencies for all packages:**
+```bash
+pnpm install
+```
+
+**Install dependency in specific package:**
+```bash
+pnpm --filter=@backend/server add <package-name>
+pnpm --filter=@frontend/app add <package-name>
+```
+
+**Run scripts in specific package:**
+```bash
+pnpm --filter=@backend/server <script-name>
+```
+
+### Type Checking
+
+**Check all packages:**
+```bash
+pnpm type-check
+```
+
+**Check backend only:**
+```bash
+pnpm type-check:backend
+```
+
 ## Avoiding Deviations from Plan
 
 To ensure strict adherence to the plan:
 
 1. **Skill Activation**: Ensure all recommended skills are activated before proceeding with code changes
-2. **Package Manager**: Strictly use pnpm as specified in the workspace configuration (avoid using npm commands in scripts)
+2. **Package Manager**: Use pnpm workspace commands as documented in the "pnpm Workspace Commands" section above. Always use `pnpm --filter=<package-name>` for package-specific operations
 3. **File Structure**: Maintain the exact project structure outlined in the plan
 4. **Git Operations**: Initialize git and create appropriate commits as development progresses
 5. **Documentation**: Maintain documentation files like this claude.md as specified

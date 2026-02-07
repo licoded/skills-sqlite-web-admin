@@ -4,11 +4,6 @@
   "description": "React web admin system for managing skills",
   "main": "index.js",
   "scripts": {
-    "dev": "concurrently \"npm run server\" \"npm run frontend\"",
-    "frontend": "cd packages/frontend && vite",
-    "server": "cd packages/backend && tsx watch index.ts",
-    "build": "cd packages/frontend && vite build",
-    "preview": "cd packages/frontend && vite preview",
     "type-check": "tsc --noEmit",
     "type-check:backend": "tsc --noEmit --project tsconfig.json"
   },
@@ -72,6 +67,7 @@
   "pnpm": {
     "overrides": {},
     "ignoredBuiltDependencies": [
+      "better-sqlite3",
       "better-sqlite3@9.6.0",
       "esbuild@0.21.5",
       "esbuild@0.27.3"
