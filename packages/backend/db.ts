@@ -71,7 +71,7 @@ export function getAllSkills(search?: string, sortBy?: string, sortOrder?: strin
 
   query += ` ORDER BY ${sortBy} ${sortOrder}`;
 
-  return db.prepare(query).all(...params);
+  return db.prepare(query).all(...params) as Skill[];
 }
 
 export function getSkillById(id: string): Skill | undefined {
@@ -101,7 +101,7 @@ export function createSkill(skill: Partial<Skill>): Skill | undefined {
     Date.now()
   );
 
-  return getSkillById(id);
+  return getSkillById(id!);
 }
 
 export function updateSkill(id: string, skill: Partial<Skill>): Skill | undefined {
