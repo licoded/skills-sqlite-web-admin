@@ -1,3 +1,5 @@
+import { ZodIssue } from 'zod';
+
 /**
  * Custom error classes for Koa application
  * Following koa-typescript best practices
@@ -16,7 +18,7 @@ export class AppError extends Error {
 }
 
 export class ValidationError extends AppError {
-  constructor(message: string, public errors?: any) {
+  constructor(message: string, public errors?: ZodIssue[]) {
     super(400, message, true);
   }
 }

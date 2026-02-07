@@ -1,6 +1,7 @@
 import Database from 'better-sqlite3';
 import path from 'path';
 import { fileURLToPath } from 'url';
+import { Skill } from '../shared/types/skill';
 
 // Get the current directory to construct the correct database path
 const __filename = fileURLToPath(import.meta.url);
@@ -49,9 +50,9 @@ validateSkillSchema();
 
 // Functions for CRUD operations on skills
 
-export function getAllSkills(search?: string, sortBy?: string, sortOrder?: string) {
+export function getAllSkills(search?: string, sortBy?: string, sortOrder?: string): Skill[] {
   let query = 'SELECT * FROM skills';
-  const params: any[] = [];
+  const params: string[] = [];
 
   if (search) {
     query += ` WHERE name LIKE ? OR description LIKE ?`;
@@ -73,11 +74,11 @@ export function getAllSkills(search?: string, sortBy?: string, sortOrder?: strin
   return db.prepare(query).all(...params);
 }
 
-export function getSkillById(id: string) {
-  return db.prepare('SELECT * FROM skills WHERE id = ?').get(id) as any;
+export function getSkillById(id: string): Skill | undefined {
+  return db.prepare('SELECT * FROM skills WHERE id = ?').get(id) as Skill | undefined;
 }
 
-export function createSkill(skill: any) {
+export function createSkill(skill: Partial<Skill>): Skill | undefined {
   const {
     id, name, description, directory, repo_owner, repo_name,
     repo_branch, readme_url, enabled_claude, enabled_codex,
@@ -103,7 +104,7 @@ export function createSkill(skill: any) {
   return getSkillById(id);
 }
 
-export function updateSkill(id: string, skill: any) {
+export function updateSkill(id: string, skill: Partial<Skill>): Skill | undefined {
   // Build dynamic SET clause based on provided fields
   const updates = [];
   const params = [];

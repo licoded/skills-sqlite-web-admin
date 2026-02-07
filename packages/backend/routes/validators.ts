@@ -37,3 +37,8 @@ export const toggleEnabledSchema = z.object({
   system: z.enum(['claude', 'codex', 'gemini', 'opencode']),
   value: z.boolean(),
 });
+
+// Inferred types from Zod schemas
+export type CreateSkillInput = z.infer<typeof createSkillSchema>;
+export type UpdateSkillInput = z.infer<typeof updateSkillSchema>;
+export type ToggleEnabledInput = z.infer<typeof toggleEnabledSchema>;

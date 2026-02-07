@@ -1,4 +1,5 @@
 import { Middleware } from 'koa';
+import { ZodIssue } from 'zod';
 
 /**
  * Centralized error handling middleware
@@ -8,7 +9,7 @@ export const errorHandler: Middleware = async (ctx, next) => {
   try {
     await next();
   } catch (err) {
-    const error = err as Error & { status?: number; expose?: boolean; errors?: any };
+    const error = err as Error & { status?: number; expose?: boolean; errors?: ZodIssue[] };
 
     // Set status code
     ctx.status = error.status || 500;
