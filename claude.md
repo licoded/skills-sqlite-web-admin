@@ -501,19 +501,13 @@ To ensure strict adherence to the plan:
 
 ## Next Steps
 
-- Activate all recommended skills before continuing
-- Verify Package Manager usage (strictly use pnpm)
-- Address the better-sqlite3 binding issue
-- Complete remaining Backend Integration
-- Finish Frontend Components
-- Perform Comprehensive Testing
-- Deploy the application to a staging environment
-- Document the API endpoints using OpenAPI specification
-- Add comprehensive error handling and logging
-- Optimize database queries for performance with 371+ skills
-- Implement user authentication and authorization
-- Set up automated testing pipeline
-- Create backup and recovery procedures for the skills database
+1. Backend API 完成后先进行测试，等待用户确认后再继续前端或其他部分
+2. 后端 API 完成与测试 (Backend API completion and testing)
+3. 前端组件开发与集成 (Frontend components development and integration)
+4. 整体功能测试与调试 (Overall functionality testing and debugging)
+5. 错误处理与日志记录完善 (Error handling and logging enhancement)
+6. 用户认证与授权实现 (User authentication and authorization implementation)
+7. 自动化测试流程建立 (Automated testing pipeline setup)
 
 ## Git Commit Guidelines
 
