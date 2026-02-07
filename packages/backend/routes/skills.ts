@@ -18,7 +18,7 @@ import {
   UpdateSkillInput,
   ToggleEnabledInput
 } from './validators';
-import { successResponse, listResponse, messageResponse } from '../utils/apiResponse';
+import { successResponse, listResponse, messageResponse, sendResponse } from '../utils/apiResponse';
 
 const router = new Router({ prefix: '/api' });
 
@@ -32,8 +32,7 @@ router.get('/skills', async (ctx) => {
     typeof sortOrder === 'string' ? sortOrder.toUpperCase() : undefined
   );
 
-  ctx.status = 200;
-  ctx.body = listResponse(skills);
+  sendResponse(ctx, 200, listResponse(skills));
 });
 
 // GET /api/skills/:id - Retrieve a single skill by ID
@@ -45,8 +44,7 @@ router.get('/skills/:id', async (ctx) => {
     throw new NotFoundError('Skill not found');
   }
 
-  ctx.status = 200;
-  ctx.body = successResponse(skill);
+  sendResponse(ctx, 200, successResponse(skill));
 });
 
 // POST /api/skills - Create a new skill
@@ -61,8 +59,7 @@ router.post('/skills', validate(createSkillSchema), async (ctx) => {
 
   const newSkill = createSkill(skillData);
 
-  ctx.status = 201;
-  ctx.body = successResponse(newSkill, 'Skill created successfully');
+  sendResponse(ctx, 201, successResponse(newSkill, 'Skill created successfully'));
 });
 
 // PUT /api/skills/:id - Update an existing skill
@@ -73,8 +70,7 @@ router.put('/skills/:id', validate(updateSkillSchema), async (ctx) => {
   ensureExists(getSkillById(id), 'Skill not found');
   const updatedSkill = updateSkill(id, skillData);
 
-  ctx.status = 200;
-  ctx.body = successResponse(updatedSkill, 'Skill updated successfully');
+  sendResponse(ctx, 200, successResponse(updatedSkill, 'Skill updated successfully'));
 });
 
 // DELETE /api/skills/:id - Remove a skill
@@ -88,8 +84,7 @@ router.delete('/skills/:id', async (ctx) => {
     throw new Error('Failed to delete skill');
   }
 
-  ctx.status = 200;
-  ctx.body = messageResponse('Skill deleted successfully');
+  sendResponse(ctx, 200, messageResponse('Skill deleted successfully'));
 });
 
 // PATCH /api/skills/:id/toggle - Toggle enabled flags
@@ -104,8 +99,7 @@ router.patch('/skills/:id/toggle', validate(toggleEnabledSchema), async (ctx) =>
     throw new NotFoundError('Skill not found');
   }
 
-  ctx.status = 200;
-  ctx.body = successResponse(updatedSkill, `Skill ${system} flag updated successfully`);
+  sendResponse(ctx, 200, successResponse(updatedSkill, `Skill ${system} flag updated successfully`));
 });
 
 export default router;

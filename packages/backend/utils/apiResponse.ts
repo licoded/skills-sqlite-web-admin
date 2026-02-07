@@ -1,5 +1,7 @@
 // Standardized API response helpers
 
+import type { Context } from 'koa';
+
 /**
  * Standard API response structure
  */
@@ -40,4 +42,13 @@ export function messageResponse(message: string): ApiResponse {
     success: true,
     message
   };
+}
+
+/**
+ * Sets the HTTP status and response body on the Koa context
+ * Simplifies response handling by combining status and body assignment
+ */
+export function sendResponse<T>(ctx: Context, status: number, body: ApiResponse<T>): void {
+  ctx.status = status;
+  ctx.body = body;
 }
