@@ -644,16 +644,28 @@ To ensure strict adherence to the plan:
 - `revert`: 撤销之前提交
 
 #### 最佳实践
-- 使用英语编写所有提交信息以保持一致性
-- 保持第一行在50个字符以内
-- 描述首字母大写
-- 不要以句号结尾描述
-- 如需更多信息可在正文中添加（每行72字符）
-- 在脚注中引用问题或拉取请求（如果适用）
-- **文档 scope 规范**：文档文件的 scope 应该匹配实际文件名
-  - 更新 CLAUDE.md 使用 `docs(claude)`
-  - 更新 README.md 使用 `docs(readme)`
-  - 其他 .md 文档文件同理，如 `docs(contributing)` 用于 CONTRIBUTING.md
+
+**语言使用规范：**
+- **type**：必须使用上述列出的英文关键词（如 `feat`、`fix`、`refactor` 等）
+- **scope**：推荐使用英文（如 `api`、`backend`、`tests`），保持简洁
+- **description**：使用中文描述，技术术语保留英文
+  - 技术术语示例：API、CRUD、SQL、TypeScript、React、Koa 等
+  - 文件名/目录名保留原样：如 `skills.ts`、`utils/helpers.ts`
+  - 示例：`添加 skills CRUD 端点`、`提取 API 响应辅助函数`
+- **body/footer**：同 description 规则，中文为主，技术术语用英文
+
+**格式规范：**
+- 保持第一行（subject）在 50 个字符以内
+- description 首字母大写（中文无需考虑）
+- 不要以句号结尾
+- 如需详细说明，在 body 中添加（每行不超过 72 字符）
+- 在 footer 中引用相关 issue 或 PR（如适用）
+
+**文档 scope 命名规范：**
+- 文档文件的 scope 应匹配实际文件名（小写，去除扩展名）
+- `CLAUDE.md` → `docs(claude)`
+- `README.md` → `docs(readme)`
+- `CONTRIBUTING.md` → `docs(contributing)`
 
 #### 示例
 - `feat(api): 添加 skills CRUD 端点`
