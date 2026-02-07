@@ -1,0 +1,76 @@
+{
+  "name": "skills-web-admin",
+  "version": "1.0.0",
+  "description": "React web admin system for managing skills",
+  "main": "index.js",
+  "scripts": {
+    "type-check": "tsc --noEmit",
+    "type-check:backend": "tsc --noEmit --project tsconfig.json"
+  },
+  "keywords": [
+    "react",
+    "admin",
+    "skills",
+    "sqlite"
+  ],
+  "author": "",
+  "license": "ISC",
+  "engines": {
+    "node": ">=20.10.0",
+    "pnpm": ">=8.0.0"
+  },
+  "volta": {
+    "node": "20.10.0",
+    "pnpm": "8.10.0"
+  },
+  "devDependencies": {
+    "@hookform/resolvers": "^3.3.4",
+    "@types/node": "^20.11.0",
+    "@types/react": "^18.2.45",
+    "@types/react-dom": "^18.2.18",
+    "@typescript-eslint/eslint-plugin": "^6.17.0",
+    "@typescript-eslint/parser": "^6.17.0",
+    "@vitejs/plugin-react": "^4.2.1",
+    "autoprefixer": "^10.4.17",
+    "eslint": "^8.57.1",
+    "eslint-plugin-react-hooks": "^4.6.0",
+    "eslint-plugin-react-refresh": "^0.4.5",
+    "postcss": "^8.4.33",
+    "prettier": "^3.2.4",
+    "tailwindcss": "^4.0.0-beta.1",
+    "tsx": "^4.7.0",
+    "typescript": "^5.3.3",
+    "vite": "^5.0.11",
+    "zod": "^3.22.4"
+  },
+  "dependencies": {
+    "@hookform/resolvers": "^3.3.4",
+    "@koa/cors": "^5.0.0",
+    "@koa/router": "^15.3.0",
+    "@tanstack/react-query": "^5.17.1",
+    "@types/koa__router": "^12.0.5",
+    "better-sqlite3": "^9.6.0",
+    "concurrently": "^8.2.2",
+    "koa": "^2.15.0",
+    "koa-bodyparser": "^4.4.1",
+    "koa-cors": "^0.0.16",
+    "koa-router": "^12.0.1",
+    "koa-send": "^5.0.1",
+    "koa2-swagger-ui": "^5.12.0",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "react-hook-form": "^7.49.2",
+    "swagger-ui-dist": "^5.31.0",
+    "zod": "^3.22.4",
+    "zod-validation-error": "^3.0.0"
+  },
+  "pnpm": {
+    "overrides": {},
+    "ignoredBuiltDependencies": [
+      "better-sqlite3",
+      "better-sqlite3@9.6.0",
+      "esbuild@0.21.5",
+      "esbuild@0.27.3"
+    ]
+  }
+}
