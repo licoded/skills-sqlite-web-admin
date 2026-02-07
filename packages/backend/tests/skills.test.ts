@@ -5,11 +5,7 @@ import cors from '@koa/cors';
 import bodyParser from 'koa-bodyparser';
 import router from '../routes/skills';
 import { errorHandler } from '../middleware/errorHandler';
-
-// Test constants
-const TEST_SKILL_ID = 'test-skill-vitest-001';
-const NON_EXISTENT_ID = 'non-existent-skill-id';
-const EXISTING_SKILL_ID = 'local:create-mcp-app';
+import { TEST_SKILL_ID, NON_EXISTENT_ID, EXISTING_SKILL_ID } from './utils/constants';
 
 // Helper function to create test app instance
 function createTestApp(): Koa {
