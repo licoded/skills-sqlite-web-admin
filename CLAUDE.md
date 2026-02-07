@@ -653,7 +653,7 @@ To ensure strict adherence to the plan:
 - **文档 scope 规范**：文档文件的 scope 应该匹配实际文件名
   - 更新 CLAUDE.md 使用 `docs(claude)`
   - 更新 README.md 使用 `docs(readme)`
-  - 更新 package.json 使用 `docs(package)` 或 `chore(deps)`
+  - 其他 .md 文档文件同理，如 `docs(contributing)` 用于 CONTRIBUTING.md
 
 #### 示例
 - `feat(api): 添加 skills CRUD 端点`
