@@ -650,11 +650,16 @@ To ensure strict adherence to the plan:
 - 不要以句号结尾描述
 - 如需更多信息可在正文中添加（每行72字符）
 - 在脚注中引用问题或拉取请求（如果适用）
+- **文档 scope 规范**：文档文件的 scope 应该匹配实际文件名
+  - 更新 CLAUDE.md 使用 `docs(claude)`
+  - 更新 README.md 使用 `docs(readme)`
+  - 更新 package.json 使用 `docs(package)` 或 `chore(deps)`
 
 #### 示例
 - `feat(api): 添加 skills CRUD 端点`
 - `fix(db): 解决 skill 查询中的 SQL 注入漏洞`
 - `refactor(components): 改进 SkillsTable 性能`
+- `docs(claude): 更新项目实现进度和最佳实践`
 - `docs(readme): 更新安装说明`
 - `test(backend): 为技能创建添加集成测试`
 - `chore(ci): 更新构建管道依赖项`
