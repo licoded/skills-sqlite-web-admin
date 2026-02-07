@@ -18,6 +18,7 @@ import {
   ToggleEnabledInput
 } from './validators';
 import { Skill } from '../../shared/types/skill';
+import { successResponse, listResponse, messageResponse } from '../utils/apiResponse';
 
 const router = new Router({ prefix: '/api' });
 
@@ -28,37 +29,6 @@ function ensureSkillExists(id: string): Skill {
     throw new NotFoundError('Skill not found');
   }
   return skill;
-}
-
-// Helper functions for standardized API responses
-interface ApiResponse<T = unknown> {
-  success: boolean;
-  data?: T;
-  message?: string;
-  count?: number;
-}
-
-function successResponse<T>(data: T, message?: string): ApiResponse<T> {
-  return {
-    success: true,
-    data,
-    ...(message && { message })
-  };
-}
-
-function listResponse<T>(data: T[], count?: number): ApiResponse<T[]> {
-  return {
-    success: true,
-    data,
-    count: count ?? data.length
-  };
-}
-
-function messageResponse(message: string): ApiResponse {
-  return {
-    success: true,
-    message
-  };
 }
 
 // GET /api/skills - Retrieve all skills with optional query parameters
