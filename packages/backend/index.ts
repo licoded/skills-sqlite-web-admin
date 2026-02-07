@@ -2,6 +2,7 @@ import Koa from 'koa';
 import cors from 'koa-cors';
 import bodyParser from 'koa-bodyparser';
 import router from './routes/skills';
+import { swaggerDef } from './swaggerDef';
 
 const app = new Koa();
 
@@ -9,11 +10,21 @@ const app = new Koa();
 app.use(cors());
 app.use(bodyParser());
 
+// Add route to serve OpenAPI spec
+app.use(async (ctx, next) => {
+  if (ctx.path === '/api-docs/openapi.json') {
+    ctx.body = swaggerDef;
+    ctx.set('Content-Type', 'application/json');
+    return; // Important to return early
+  }
+  await next();
+});
+
 // Routes
 app.use(router.routes());
 app.use(router.allowedMethods());
 
-// Error handling middleware
+// Error handling middleware (should come last)
 app.use(async (ctx, next) => {
   try {
     await next();
@@ -33,6 +44,7 @@ const PORT = process.env.PORT || 3001;
 app.listen(PORT, () => {
   console.log(`Server running on port ${PORT}`);
   console.log(`API endpoints available at http://localhost:${PORT}/api`);
+  console.log(`OpenAPI specification available at http://localhost:${PORT}/api-docs/openapi.json`);
 });
 
 export default app;
