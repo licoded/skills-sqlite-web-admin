@@ -508,43 +508,69 @@ To ensure strict adherence to the plan:
 - Finish Frontend Components.
 - Perform Comprehensive Testing.
 
-## Git Commit 
+## Git Commit Guidelines
 
-提交时 应该考虑所有文件变动 也包括未提交给git追踪的部分·
+### General Commit Practices
+- Include all modified files in commits, including those not yet tracked by Git
+- Make atomic commits that address a single logical change
+- Write clear, descriptive commit messages that explain the "why" behind changes
+- Use present tense and imperative mood in commit descriptions
+- Verify all changes are intentional before committing
 
-## Git Commit Message Convention
+### 提交信息约定
 
-本项目采用基于 Vue.js 的 commit 约定，格式如下：
+本项目采用基于 Vue.js 的 conventional commit 格式：
 
 ```
-^(revert: )?(feat|fix|docs|dx|style|refactor|perf|test|workflow|build|ci|chore|types|wip)(\(.+\))?: .{1,50}
+<type>(<scope>): <description>
+
+[optional body]
+
+[optional footer(s)]
 ```
 
-IMPORTANT: When making git commits, DO NOT add co-author attribution lines (such as "Co-Authored-By:", "Signed-off-by:", etc.) to commit messages.
+#### 格式规则
+- **type**: 必需。表示提交的类型（见下列表）。
+- **scope**: 可选。支持中英文，表示影响的模块，如 `frontend`、`backend`、`db`、`api`、`components`、`ci`、`build`、`docs` 等常见模块，也可使用特定功能模块如 `formula`、`parser`、`git`、`CMake` 等。
+- **description**: 必需。中文 + 英文专有名词/术语，描述变更内容，长度 5-80 字符。
+- **body**: 可选。提供更详细的背景信息、动机或变更原因（如果需要）。
+- **footer**: 可选。用于标注破坏性更改或关联问题/PR编号。
 
-### 规则
-- **type**: 必需。表示提交的类型。
-  - `feat`: 新功能
-  - `fix`: 修复 bug
-  - `docs`: 文档更新
-  - `dx`: 开发者体验改进 (Developer Experience)
-  - `style`: 代码风格调整 (不影响逻辑)
-  - `refactor`: 重构 (不新增功能)
-  - `perf`: 性能优化
-  - `test`: 测试相关
-  - `workflow`: 工作流相关
-  - `build`: 构建系统相关
-  - `ci`: CI/CD 相关
-  - `chore`: 杂项 (如依赖更新)
-  - `types`: 类型定义相关
-  - `wip`: 工作进行中
-- **scope**: 可选。中英文都可以，表示影响的模块，如 `formula`, `parser`, `git`, `CMake` 等。
-- **description**: 必需。中文 + 英文专有名词/术语，描述变更内容，长度 1-50 字符。
-- **revert**: 可选，用于撤销之前的提交。
+#### 提交类型
+- `feat`: 新功能实现
+- `fix`: 修复 bug
+- `docs`: 文档更新
+- `dx`: 开发者体验改进 (Developer Experience)
+- `style`: 代码风格调整 (不影响逻辑)
+- `refactor`: 重构 (不新增功能)
+- `perf`: 性能优化
+- `test`: 添加或修改测试
+- `workflow`: 工作流配置变更
+- `build`: 构建系统或外部依赖
+- `ci`: 持续集成设置
+- `chore`: 维护任务 (无生产代码变更)
+- `types`: 类型定义变更
+- `wip`: 工作进行中
+- `revert`: 撤销之前提交
 
-### 示例
-- `feat(formula): 实现 Formula 类的 to_string 方法`
-- `fix(parser): 修复 unary 运算符解析优先级`
-- `docs: 更新 README.md`
-- `refactor(build): 重构 CMake 配置以支持多平台`
-- `revert: feat(formula): 撤销新增的 simplify 方法`
+#### 最佳实践
+- 使用英语编写所有提交信息以保持一致性
+- 保持第一行在50个字符以内
+- 描述首字母大写
+- 不要以句号结尾描述
+- 如需更多信息可在正文中添加（每行72字符）
+- 在脚注中引用问题或拉取请求（如果适用）
+
+#### 示例
+- `feat(api): 添加 skills CRUD 端点`
+- `fix(db): 解决 skill 查询中的 SQL 注入漏洞`
+- `refactor(components): 改进 SkillsTable 性能`
+- `docs(readme): 更新安装说明`
+- `test(backend): 为技能创建添加集成测试`
+- `chore(ci): 更新构建管道依赖项`
+
+#### 重要注意事项
+- 当进行 git 提交时，不要在提交信息中添加联名作者信息（如"Co-Authored-By:", "Signed-off-by:"等）
+- 对于协作工作，请优先配对或在提交描述本身中明确归属
+- 适当地使用恢复提交来撤销有问题的更改
+- 与现有提交历史模式保持一致
