@@ -3,6 +3,15 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 import { Skill } from '../shared/types/skill';
 
+// Constants
+const ALLOWED_SYSTEMS = ['claude', 'codex', 'gemini', 'opencode'] as const;
+const DEFAULT_SORT_BY = 'name';
+const DEFAULT_SORT_ORDER = 'ASC';
+const DEFAULT_REPO_BRANCH = 'main';
+
+// Helper functions
+const boolToInt = (value: boolean | undefined): number => value ? 1 : 0;
+
 // Get the current directory to construct the correct database path
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -59,17 +68,13 @@ export function getAllSkills(search?: string, sortBy?: string, sortOrder?: strin
     params.push(`%${search}%`, `%${search}%`);
   }
 
-  // Default sort by name if not specified
-  if (!sortBy || !['name', 'installed_at'].includes(sortBy)) {
-    sortBy = 'name';
-  }
+  // Validate and set sort parameters
+  const validSortBy = sortBy && ['name', 'installed_at'].includes(sortBy) ? sortBy : DEFAULT_SORT_BY;
+  const validSortOrder = sortOrder && ['ASC', 'DESC'].includes(sortOrder.toUpperCase())
+    ? sortOrder.toUpperCase()
+    : DEFAULT_SORT_ORDER;
 
-  // Default sort order is ascending
-  if (!sortOrder || !['ASC', 'DESC'].includes(sortOrder.toUpperCase())) {
-    sortOrder = 'ASC';
-  }
-
-  query += ` ORDER BY ${sortBy} ${sortOrder}`;
+  query += ` ORDER BY ${validSortBy} ${validSortOrder}`;
 
   return db.prepare(query).all(...params) as Skill[];
 }
@@ -95,9 +100,9 @@ export function createSkill(skill: Partial<Skill>): Skill | undefined {
 
   stmt.run(
     id, name, description, directory, repo_owner, repo_name,
-    repo_branch || 'main', readme_url,
-    enabled_claude ? 1 : 0, enabled_codex ? 1 : 0,
-    enabled_gemini ? 1 : 0, enabled_opencode ? 1 : 0,
+    repo_branch || DEFAULT_REPO_BRANCH, readme_url,
+    boolToInt(enabled_claude), boolToInt(enabled_codex),
+    boolToInt(enabled_gemini), boolToInt(enabled_opencode),
     Date.now()
   );
 
@@ -136,15 +141,13 @@ export function deleteSkill(id: string) {
 }
 
 export function toggleEnabledFlag(id: string, system: string, value: boolean) {
-  const allowedSystems = ['claude', 'codex', 'gemini', 'opencode'];
-
-  if (!allowedSystems.includes(system)) {
-    throw new Error(`Invalid system: ${system}. Must be one of: ${allowedSystems.join(', ')}`);
+  if (!ALLOWED_SYSTEMS.includes(system as typeof ALLOWED_SYSTEMS[number])) {
+    throw new Error(`Invalid system: ${system}. Must be one of: ${ALLOWED_SYSTEMS.join(', ')}`);
   }
 
   const column = `enabled_${system}`;
   const stmt = db.prepare(`UPDATE skills SET ${column} = ? WHERE id = ?`);
-  const result = stmt.run(value ? 1 : 0, id);
+  const result = stmt.run(boolToInt(value), id);
 
   if (result.changes === 0) {
     return null; // Skill not found

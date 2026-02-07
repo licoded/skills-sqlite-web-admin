@@ -6,22 +6,67 @@ import bodyParser from 'koa-bodyparser';
 import router from '../routes/skills';
 import { errorHandler } from '../middleware/errorHandler';
 
-// Create test app instance
-const app = new Koa();
-app.use(errorHandler);
-app.use(cors());
-app.use(bodyParser());
-app.use(router.routes());
-app.use(router.allowedMethods());
+// Test constants
+const TEST_SKILL_ID = 'test-skill-vitest-001';
+const NON_EXISTENT_ID = 'non-existent-skill-id';
+const EXISTING_SKILL_ID = 'local:create-mcp-app';
 
-const testSkillId = 'test-skill-vitest-001';
+// Helper function to create test app instance
+function createTestApp(): Koa {
+  const app = new Koa();
+  app.use(errorHandler);
+  app.use(cors());
+  app.use(bodyParser());
+  app.use(router.routes());
+  app.use(router.allowedMethods());
+  return app;
+}
+
+// Helper function to create test skill data
+function createTestSkillData(overrides = {}) {
+  return {
+    id: TEST_SKILL_ID,
+    name: 'Test Skill',
+    description: 'A test skill for Vitest',
+    directory: 'test-skill',
+    repo_owner: 'test-owner',
+    repo_name: 'test-repo',
+    repo_branch: 'main',
+    enabled_claude: true,
+    enabled_codex: false,
+    enabled_gemini: false,
+    enabled_opencode: false,
+    ...overrides
+  };
+}
+
+// Helper function to assert successful response
+function expectSuccessResponse(response: any, expectedData?: any) {
+  expect(response.body).toHaveProperty('success', true);
+  if (expectedData) {
+    expect(response.body).toHaveProperty('data');
+    Object.entries(expectedData).forEach(([key, value]) => {
+      expect(response.body.data).toHaveProperty(key, value);
+    });
+  }
+}
+
+// Helper function to assert error response
+function expectErrorResponse(response: any, expectedMessage?: string) {
+  expect(response.body).toHaveProperty('success', false);
+  if (expectedMessage) {
+    expect(response.body).toHaveProperty('message', expectedMessage);
+  }
+}
+
+const app = createTestApp();
 
 describe('Skills API', () => {
   // Cleanup test data after all tests
   afterAll(async () => {
     // Clean up test skill if it exists
     await request(app.callback())
-      .delete(`/api/skills/${testSkillId}`)
+      .delete(`/api/skills/${TEST_SKILL_ID}`)
       .expect((res) => {
         // Accept both 200 (deleted) and 404 (already deleted)
         expect([200, 404]).toContain(res.status);
@@ -34,7 +79,7 @@ describe('Skills API', () => {
         .get('/api/skills')
         .expect(200);
 
-      expect(response.body).toHaveProperty('success', true);
+      expectSuccessResponse(response);
       expect(response.body).toHaveProperty('data');
       expect(response.body).toHaveProperty('count');
       expect(Array.isArray(response.body.data)).toBe(true);
@@ -45,7 +90,7 @@ describe('Skills API', () => {
         .get('/api/skills?search=react')
         .expect(200);
 
-      expect(response.body.success).toBe(true);
+      expectSuccessResponse(response);
       expect(Array.isArray(response.body.data)).toBe(true);
     });
 
@@ -54,7 +99,7 @@ describe('Skills API', () => {
         .get('/api/skills?sortBy=name&sortOrder=DESC')
         .expect(200);
 
-      expect(response.body.success).toBe(true);
+      expectSuccessResponse(response);
       expect(Array.isArray(response.body.data)).toBe(true);
     });
   });
@@ -62,10 +107,10 @@ describe('Skills API', () => {
   describe('GET /api/skills/:id', () => {
     it('should return a single skill by ID', async () => {
       const response = await request(app.callback())
-        .get('/api/skills/local:create-mcp-app')
+        .get(`/api/skills/${EXISTING_SKILL_ID}`)
         .expect(200);
 
-      expect(response.body).toHaveProperty('success', true);
+      expectSuccessResponse(response);
       expect(response.body).toHaveProperty('data');
       expect(response.body.data).toHaveProperty('id');
       expect(response.body.data).toHaveProperty('name');
@@ -73,68 +118,46 @@ describe('Skills API', () => {
 
     it('should return 404 for non-existent skill', async () => {
       const response = await request(app.callback())
-        .get('/api/skills/non-existent-skill-id')
+        .get(`/api/skills/${NON_EXISTENT_ID}`)
         .expect(404);
 
-      expect(response.body).toHaveProperty('success', false);
-      expect(response.body).toHaveProperty('message', 'Skill not found');
+      expectErrorResponse(response, 'Skill not found');
     });
   });
 
   describe('POST /api/skills', () => {
     it('should create a new skill with valid data', async () => {
-      const newSkill = {
-        id: testSkillId,
-        name: 'Test Skill',
-        description: 'A test skill for Vitest',
-        directory: 'test-skill',
-        repo_owner: 'test-owner',
-        repo_name: 'test-repo',
-        repo_branch: 'main',
-        enabled_claude: true,
-        enabled_codex: false,
-        enabled_gemini: false,
-        enabled_opencode: false
-      };
+      const newSkill = createTestSkillData();
 
       const response = await request(app.callback())
         .post('/api/skills')
         .send(newSkill)
         .expect(201);
 
-      expect(response.body).toHaveProperty('success', true);
-      expect(response.body).toHaveProperty('data');
-      expect(response.body.data).toHaveProperty('id', testSkillId);
-      expect(response.body.data).toHaveProperty('name', 'Test Skill');
+      expectSuccessResponse(response, { id: TEST_SKILL_ID, name: 'Test Skill' });
     });
 
     it('should return 400 for missing required fields', async () => {
-      const invalidSkill = {
-        name: 'Incomplete Skill'
-      };
+      const invalidSkill = { name: 'Incomplete Skill' };
 
       const response = await request(app.callback())
         .post('/api/skills')
         .send(invalidSkill)
         .expect(400);
 
-      expect(response.body).toHaveProperty('success', false);
+      expectErrorResponse(response);
       expect(response.body).toHaveProperty('message');
     });
 
     it('should return 409 for duplicate skill ID', async () => {
-      const duplicateSkill = {
-        id: testSkillId,
-        name: 'Duplicate Skill',
-        directory: 'duplicate-dir'
-      };
+      const duplicateSkill = createTestSkillData({ name: 'Duplicate Skill' });
 
       const response = await request(app.callback())
         .post('/api/skills')
         .send(duplicateSkill)
         .expect(409);
 
-      expect(response.body).toHaveProperty('success', false);
+      expectErrorResponse(response);
       expect(response.body.message).toContain('already exists');
     });
   });
@@ -148,25 +171,25 @@ describe('Skills API', () => {
       };
 
       const response = await request(app.callback())
-        .put(`/api/skills/${testSkillId}`)
+        .put(`/api/skills/${TEST_SKILL_ID}`)
         .send(updates)
         .expect(200);
 
-      expect(response.body).toHaveProperty('success', true);
-      expect(response.body.data).toHaveProperty('name', 'Updated Test Skill');
-      expect(response.body.data).toHaveProperty('description', 'Updated description');
+      expectSuccessResponse(response, {
+        name: 'Updated Test Skill',
+        description: 'Updated description'
+      });
     });
 
     it('should return 404 for non-existent skill', async () => {
       const updates = { name: 'Updated Name' };
 
       const response = await request(app.callback())
-        .put('/api/skills/non-existent-id')
+        .put(`/api/skills/${NON_EXISTENT_ID}`)
         .send(updates)
         .expect(404);
 
-      expect(response.body).toHaveProperty('success', false);
-      expect(response.body).toHaveProperty('message', 'Skill not found');
+      expectErrorResponse(response, 'Skill not found');
     });
   });
 
@@ -178,12 +201,11 @@ describe('Skills API', () => {
       };
 
       const response = await request(app.callback())
-        .patch(`/api/skills/${testSkillId}/toggle`)
+        .patch(`/api/skills/${TEST_SKILL_ID}/toggle`)
         .send(toggleData)
         .expect(200);
 
-      expect(response.body).toHaveProperty('success', true);
-      expect(response.body.data).toHaveProperty('enabled_claude', 0);
+      expectSuccessResponse(response, { enabled_claude: 0 });
     });
 
     it('should return 400 for invalid system', async () => {
@@ -193,31 +215,30 @@ describe('Skills API', () => {
       };
 
       const response = await request(app.callback())
-        .patch(`/api/skills/${testSkillId}/toggle`)
+        .patch(`/api/skills/${TEST_SKILL_ID}/toggle`)
         .send(invalidToggle)
         .expect(400);
 
-      expect(response.body).toHaveProperty('success', false);
+      expectErrorResponse(response);
     });
   });
 
   describe('DELETE /api/skills/:id', () => {
     it('should delete an existing skill', async () => {
       const response = await request(app.callback())
-        .delete(`/api/skills/${testSkillId}`)
+        .delete(`/api/skills/${TEST_SKILL_ID}`)
         .expect(200);
 
-      expect(response.body).toHaveProperty('success', true);
+      expectSuccessResponse(response);
       expect(response.body).toHaveProperty('message');
     });
 
     it('should return 404 for non-existent skill', async () => {
       const response = await request(app.callback())
-        .delete('/api/skills/non-existent-id')
+        .delete(`/api/skills/${NON_EXISTENT_ID}`)
         .expect(404);
 
-      expect(response.body).toHaveProperty('success', false);
-      expect(response.body).toHaveProperty('message', 'Skill not found');
+      expectErrorResponse(response, 'Skill not found');
     });
   });
 });
