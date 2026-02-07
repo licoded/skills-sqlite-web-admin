@@ -8,18 +8,19 @@
     "start": "tsx index.ts"
   },
   "dependencies": {
+    "@koa/cors": "^5.0.0",
+    "better-sqlite3": "^9.3.0",
     "koa": "^2.15.0",
-    "koa-cors": "^0.0.16",
     "koa-bodyparser": "^4.4.1",
     "koa-router": "^12.0.1",
-    "better-sqlite3": "^9.3.0"
+    "koa2-swagger-ui": "^5.12.0"
   },
   "devDependencies": {
-    "@types/koa": "^2.13.12",
-    "@types/koa__cors": "^5.0.0",
-    "@types/koa-bodyparser": "^4.3.12",
-    "@types/koa__router": "^12.0.4",
     "@types/better-sqlite3": "^7.6.12",
+    "@types/koa": "^2.13.12",
+    "@types/koa-bodyparser": "^4.3.12",
+    "@types/koa__cors": "^5.0.0",
+    "@types/koa__router": "^12.0.4",
     "tsx": "^4.7.0",
     "typescript": "^5.3.3"
   }

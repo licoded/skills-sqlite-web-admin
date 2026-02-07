@@ -22,8 +22,8 @@ function validateSkillSchema() {
     }
 
     // Check if the skills table has the expected columns
-    const columns = db.prepare("PRAGMA table_info(skills)").all();
-    const columnNames = columns.map((col: any) => col.name);
+    const columns = db.prepare("PRAGMA table_info(skills)").all() as Array<{name: string}>;
+    const columnNames = columns.map((col) => col.name);
 
     const expectedColumns = [
       'id', 'name', 'description', 'directory',
