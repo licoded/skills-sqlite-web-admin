@@ -5,7 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "tsx watch index.ts",
-    "start": "tsx index.ts"
+    "start": "tsx index.ts",
+    "type-check": "cd ../.. && tsc --noEmit"
   },
   "dependencies": {
     "@koa/cors": "^5.0.0",

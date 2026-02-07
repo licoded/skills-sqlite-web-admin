@@ -92,7 +92,7 @@ export function createSkill(skill: any) {
     ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
   `);
 
-  const result = stmt.run(
+  stmt.run(
     id, name, description, directory, repo_owner, repo_name,
     repo_branch || 'main', readme_url,
     enabled_claude ? 1 : 0, enabled_codex ? 1 : 0,

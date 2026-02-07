@@ -7,7 +7,7 @@ import {
   deleteSkill,
   toggleEnabledFlag
 } from '../db';
-import { Skill, CreateSkillData, UpdateSkillData, ToggleEnabledData } from '../../shared/types/skill';
+import { CreateSkillData, UpdateSkillData, ToggleEnabledData } from '../../shared/types/skill';
 
 const router = new Router({ prefix: '/api' });
 
@@ -71,7 +71,7 @@ router.get('/skills/:id', (ctx) => {
 // POST /api/skills - Create a new skill
 router.post('/skills', (ctx) => {
   try {
-    const skillData: CreateSkillData = ctx.request.body;
+    const skillData = ctx.request.body as CreateSkillData;
 
     // Basic validation
     if (!skillData.id || !skillData.name || !skillData.directory) {
@@ -116,7 +116,7 @@ router.post('/skills', (ctx) => {
 router.put('/skills/:id', (ctx) => {
   try {
     const { id } = ctx.params;
-    const skillData: UpdateSkillData = ctx.request.body;
+    const skillData = ctx.request.body as UpdateSkillData;
 
     // Check if skill exists
     const existingSkill = getSkillById(id);
@@ -192,7 +192,7 @@ router.delete('/skills/:id', (ctx) => {
 router.patch('/skills/:id/toggle', (ctx) => {
   try {
     const { id } = ctx.params;
-    const { system, value }: ToggleEnabledData = ctx.request.body;
+    const { system, value } = ctx.request.body as ToggleEnabledData;
 
     if (!system || typeof value !== 'boolean') {
       ctx.status = 400;

@@ -8,7 +8,9 @@
     "frontend": "cd packages/frontend && vite",
     "server": "cd packages/backend && tsx watch index.ts",
     "build": "cd packages/frontend && vite build",
-    "preview": "cd packages/frontend && vite preview"
+    "preview": "cd packages/frontend && vite preview",
+    "type-check": "tsc --noEmit",
+    "type-check:backend": "tsc --noEmit --project tsconfig.json"
   },
   "keywords": [
     "react",
