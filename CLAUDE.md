@@ -589,6 +589,36 @@ To ensure strict adherence to the plan:
 6. **Version Management**: Use Volta to pin Node.js versions consistently
 7. **Confirmation Workflow**: Always wait for explicit user confirmation before proceeding to the next task after identifying an issue
 
+## Development Workflow Best Practices
+
+### Task Management
+
+**使用 Task 工具进行任务跟踪：**
+- 对于复杂的多步骤任务，使用 `TaskCreate` 创建任务列表
+- 开始工作前使用 `TaskUpdate` 将任务状态设为 `in_progress`
+- 完成后立即使用 `TaskUpdate` 将任务状态设为 `completed`
+- 使用 `TaskList` 查看所有任务的状态和进度
+
+**任务分解原则（使用 task-decomposition skill）：**
+- 当遇到复杂任务时，主动使用 `/task-decomposition` skill 进行分解
+- 遵循 INVEST 原则：
+  - **I**ndependent（独立）：任务之间尽量独立，减少依赖
+  - **N**egotiable（可协商）：任务范围可以调整
+  - **V**aluable（有价值）：每个任务都应该产生可见的价值
+  - **E**stimable（可估算）：任务大小应该可以估算（通常 1-4 小时）
+  - **S**mall（小）：任务足够小，可以在短时间内完成
+  - **T**estable（可测试）：有明确的验收标准
+
+**任务执行工作流：**
+1. 使用 task-decomposition 分解复杂任务
+2. 使用 TaskCreate 创建任务列表
+3. 按推荐顺序执行任务（通常从最小、最独立的任务开始）
+4. 每完成一个任务：
+   - 验证代码正确性（TypeScript 编译、测试通过）
+   - 提交 git 保存代码
+   - 使用 TaskUpdate 标记任务为 completed
+5. 继续下一个任务
+
 ## Next Steps
 
 1. Backend API 完成后先进行测试，等待用户确认后再继续前端或其他部分
@@ -603,6 +633,10 @@ To ensure strict adherence to the plan:
 ### General Commit Practices
 - Include all modified files in commits, including those not yet tracked by Git
 - Make atomic commits that address a single logical change
+- **完成一个 task 后立即提交 git 保存代码**
+  - 每个 task 对应一个独立的提交
+  - 提交前确保 TypeScript 编译通过
+  - 避免在一个提交中混合多个 task 的更改
 - Write clear, descriptive commit messages that explain the "why" behind changes
 - Use present tense and imperative mood in commit descriptions
 - Verify all changes are intentional before committing
