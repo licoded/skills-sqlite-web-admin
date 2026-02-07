@@ -492,18 +492,18 @@ The monorepo structure enables code sharing between frontend and backend, partic
 To ensure strict adherence to the plan:
 
 1. **Skill Activation**: Ensure all recommended skills are activated before proceeding with code changes
-2. **Package Manager**: Strictly use pnpm as specified in the workspace configuration
+2. **Package Manager**: Strictly use pnpm as specified in the workspace configuration (avoid using npm commands in scripts)
 3. **File Structure**: Maintain the exact project structure outlined in the plan
 4. **Git Operations**: Initialize git and create appropriate commits as development progresses
 5. **Documentation**: Maintain documentation files like this claude.md as specified
 6. **Version Management**: Use Volta to pin Node.js versions consistently
+7. **Confirmation Workflow**: Always wait for explicit user confirmation before proceeding to the next task after identifying an issue
 
 ## Next Steps
 
-1. Activate all recommended skills before continuing
-2. Ensure proper git initialization with appropriate .gitignore
-3. Verify package manager usage (pnpm)
-4. Address the better-sqlite3 binding issue
-5. Complete remaining backend integration
-6. Finish frontend components
-7. Perform comprehensive testing
+- Activate all recommended skills before continuing.
+- Verify Package Manager usage (strictly use pnpm).
+- Address the better-sqlite3 binding issue.
+- Complete remaining Backend Integration.
+- Finish Frontend Components.
+- Perform Comprehensive Testing.
