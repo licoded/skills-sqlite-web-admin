@@ -47,8 +47,11 @@ Thumbs.db
 # Processed files
 public/build/
 
-# Database
+# Database - keep main DB file but ignore temporary files
 *.db
+!cc-switch.db
+*.db-shm
+*.db-wal
 *.db-journal
 
 # Ignore Claude and Agents specific directories

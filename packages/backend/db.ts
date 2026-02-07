@@ -1,7 +1,14 @@
 import Database from 'better-sqlite3';
+import path from 'path';
+import { fileURLToPath } from 'url';
 
-// Connect to the SQLite database
-const db = new Database('./db/cc-switch.db');
+// Get the current directory to construct the correct database path
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+
+// Connect to the SQLite database using an absolute path
+const dbPath = path.resolve(__dirname, '..', '..', 'db', 'cc-switch.db');
+const db = new Database(dbPath);
 
 // Create the database instance with connection options
 db.pragma('journal_mode = WAL'); // Enable WAL mode for better concurrency
