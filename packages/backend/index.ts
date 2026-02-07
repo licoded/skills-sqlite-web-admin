@@ -4,8 +4,12 @@ import bodyParser from 'koa-bodyparser';
 import router from './routes/skills';
 import { swaggerDef } from './swaggerJson';
 import { koaSwagger } from 'koa2-swagger-ui';
+import { errorHandler } from './middleware/errorHandler';
 
 const app = new Koa();
+
+// Error handling (first in chain to catch all errors)
+app.use(errorHandler);
 
 // Middleware
 app.use(cors());
@@ -25,21 +29,6 @@ app.use(swaggerUI);
 // Routes
 app.use(router.routes());
 app.use(router.allowedMethods());
-
-// Error handling middleware (should come last)
-app.use(async (ctx, next) => {
-  try {
-    await next();
-  } catch (err: any) {
-    console.error('Unhandled error:', err);
-    ctx.status = err.status || 500;
-    ctx.body = {
-      success: false,
-      message: err.message || 'Internal Server Error'
-    };
-    ctx.app.emit('error', err, ctx);
-  }
-});
 
 const PORT = process.env.PORT || 3001;
 
