@@ -9,6 +9,7 @@ import {
 } from '../db';
 import { validate } from '../middleware/validation';
 import { NotFoundError, ConflictError } from '../utils/errors';
+import { ensureExists } from '../utils/resourceHelpers';
 import {
   createSkillSchema,
   updateSkillSchema,
@@ -17,19 +18,9 @@ import {
   UpdateSkillInput,
   ToggleEnabledInput
 } from './validators';
-import { Skill } from '../../shared/types/skill';
 import { successResponse, listResponse, messageResponse } from '../utils/apiResponse';
 
 const router = new Router({ prefix: '/api' });
-
-// Helper function to ensure skill exists
-function ensureSkillExists(id: string): Skill {
-  const skill = getSkillById(id);
-  if (!skill) {
-    throw new NotFoundError('Skill not found');
-  }
-  return skill;
-}
 
 // GET /api/skills - Retrieve all skills with optional query parameters
 router.get('/skills', async (ctx) => {
@@ -79,7 +70,7 @@ router.put('/skills/:id', validate(updateSkillSchema), async (ctx) => {
   const { id } = ctx.params;
   const skillData = ctx.request.body as UpdateSkillInput;
 
-  ensureSkillExists(id);
+  ensureExists(getSkillById(id), 'Skill not found');
   const updatedSkill = updateSkill(id, skillData);
 
   ctx.status = 200;
@@ -90,7 +81,7 @@ router.put('/skills/:id', validate(updateSkillSchema), async (ctx) => {
 router.delete('/skills/:id', async (ctx) => {
   const { id } = ctx.params;
 
-  ensureSkillExists(id);
+  ensureExists(getSkillById(id), 'Skill not found');
   const deleted = deleteSkill(id);
 
   if (!deleted) {
@@ -106,7 +97,7 @@ router.patch('/skills/:id/toggle', validate(toggleEnabledSchema), async (ctx) =>
   const { id } = ctx.params;
   const { system, value } = ctx.request.body as ToggleEnabledInput;
 
-  ensureSkillExists(id);
+  ensureExists(getSkillById(id), 'Skill not found');
   const updatedSkill = toggleEnabledFlag(id, system, value);
 
   if (!updatedSkill) {
