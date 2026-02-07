@@ -80,8 +80,17 @@ skills-web-admin/
 │   ├── backend/              # Koa backend API
 │   │   ├── index.ts          # Koa server entry point
 │   │   ├── db.ts             # SQLite connection and queries
-│   │   └── routes/
-│   │       └── skills.ts     # Skills API routes
+│   │   ├── config/           # Configuration files
+│   │   │   └── swaggerJson.ts  # Swagger/OpenAPI specification
+│   │   ├── utils/            # Utility functions
+│   │   │   ├── apiResponse.ts    # API response helpers
+│   │   │   └── resourceHelpers.ts # Resource validation helpers
+│   │   ├── routes/
+│   │   │   └── skills.ts     # Skills API routes
+│   │   └── tests/
+│   │       └── utils/        # Test utilities
+│   │           ├── constants.ts  # Test constants
+│   │           └── helpers.ts    # Test helper functions
 │   └── shared/               # Shared types and utilities
 │       └── types/
 │           └── skill.ts      # Shared TypeScript types
@@ -110,6 +119,8 @@ skills-web-admin/
 11. **Type Safety Enhancement** - Removed all `any` types from backend, added Zod inferred types and proper TypeScript types
 12. **Testing Infrastructure** - Implemented Vitest + Supertest for API integration testing with comprehensive test coverage
 13. **Code Quality Refactoring** - Used `/refactor` skill to systematically improve backend code quality: extracted constants (ALLOWED_SYSTEMS, DEFAULT_SORT_BY), created helper functions (boolToInt, ensureSkillExists) to eliminate duplication, standardized API response patterns, and improved test code quality with reusable test helpers
+14. **Backend Code Organization** - Systematically extracted and organized utility functions: created `utils/apiResponse.ts` for response helpers, `utils/resourceHelpers.ts` for validation, `tests/utils/` for test utilities, and `config/` for configuration files. Added `sendResponse()` helper to simplify response handling across all routes
+15. **Documentation Enhancement** - Optimized Git commit guidelines with clear language usage rules (Chinese + English technical terms), and added comprehensive development workflow best practices including task management, task-decomposition skill usage, and INVEST principles
 
 ### Current Status:
 
@@ -118,6 +129,15 @@ skills-web-admin/
 - All TypeScript types are properly defined (no `any` types)
 - Comprehensive integration tests implemented with Vitest + Supertest
 - API endpoints are fully tested and documented with Swagger UI
+- **Backend code is well-organized with clear separation of concerns:**
+  - Utility functions extracted to `utils/` directory
+  - Test helpers centralized in `tests/utils/`
+  - Configuration files organized in `config/`
+  - Response handling simplified with `sendResponse()` helper
+- **Development workflow is well-documented with clear guidelines:**
+  - Git commit practices with task-based workflow
+  - Task management using task-decomposition skill
+  - INVEST principles for task breakdown
 - Frontend components are mostly implemented but need integration
 - pnpm workspace commands are documented for proper monorepo management
 
