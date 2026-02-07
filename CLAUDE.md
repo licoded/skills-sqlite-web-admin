@@ -104,12 +104,15 @@ skills-web-admin/
 5. **UI Components** - Built SkillsTable and SkillForm components with full functionality
 6. **Type Safety** - Established shared TypeScript types across frontend and backend
 7. **Configuration** - Set up Vite, Tailwind CSS, and all necessary configurations
+8. **API Documentation** - Integrated Swagger UI for interactive API documentation
+9. **Backend Optimization** - Cleaned up unused variables, fixed TypeScript issues, and optimized swagger implementation
 
 ### Current Status:
 
 - Backend server having issues with better-sqlite3 native bindings
 - Frontend components are mostly implemented but need integration
-- API endpoints are defined but need verification of proper functioning
+- API endpoints are defined and tested with Swagger documentation
+- Backend has been optimized with cleaner swagger implementation using dedicated middleware
 
 ## Implementation Plan
 
@@ -344,15 +347,16 @@ sqlite3 db/cc-switch.db "SELECT COUNT(*) FROM skills;"
 - Standard HTTP status codes (200 OK, 201 Created, 400 Bad Request, 404 Not Found, 500 Internal Server Error)
 - JSON responses with consistent structure
 - Proper request validation and error responses
-- Generate OpenAPI specification using `openapi-spec-generation` skill for documentation
+- Interactive API documentation using Swagger UI at `/api-docs`
 
 **API Endpoints:**
 - `GET /api/skills` - Retrieve all skills with optional query parameters for filtering and pagination
 - `GET /api/skills/:id` - Retrieve a single skill by ID
 - `POST /api/skills` - Create a new skill with proper validation
 - `PUT /api/skills/:id` - Update an existing skill with full replacement
-- `PATCH /api/skills/:id` - Partially update a skill (for toggling enabled flags)
+- `PATCH /api/skills/:id/toggle` - Toggle enabled flags for AI systems
 - `DELETE /api/skills/:id` - Remove a skill from the database
+- `GET /api-docs` - Interactive Swagger UI for API documentation
 
 **Security & Validation:**
 - Input validation for all request bodies and parameters
