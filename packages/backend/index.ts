@@ -2,7 +2,7 @@ import Koa from 'koa';
 import cors from '@koa/cors';
 import bodyParser from 'koa-bodyparser';
 import router from './routes/skills';
-import { swaggerDef } from './swaggerJson';
+import { swaggerDef } from './config/swaggerJson';
 import { koaSwagger } from 'koa2-swagger-ui';
 import { errorHandler } from './middleware/errorHandler';
 

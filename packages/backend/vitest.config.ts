@@ -12,7 +12,7 @@ export default defineConfig({
         'node_modules/',
         'tests/',
         '*.config.ts',
-        'swaggerJson.ts'
+        'config/swaggerJson.ts'
       ]
     }
   }
