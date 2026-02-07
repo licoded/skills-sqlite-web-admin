@@ -1,59 +1,12 @@
 import { describe, it, expect, afterAll } from 'vitest';
 import request from 'supertest';
-import Koa from 'koa';
-import cors from '@koa/cors';
-import bodyParser from 'koa-bodyparser';
-import router from '../routes/skills';
-import { errorHandler } from '../middleware/errorHandler';
 import { TEST_SKILL_ID, NON_EXISTENT_ID, EXISTING_SKILL_ID } from './utils/constants';
-
-// Helper function to create test app instance
-function createTestApp(): Koa {
-  const app = new Koa();
-  app.use(errorHandler);
-  app.use(cors());
-  app.use(bodyParser());
-  app.use(router.routes());
-  app.use(router.allowedMethods());
-  return app;
-}
-
-// Helper function to create test skill data
-function createTestSkillData(overrides = {}) {
-  return {
-    id: TEST_SKILL_ID,
-    name: 'Test Skill',
-    description: 'A test skill for Vitest',
-    directory: 'test-skill',
-    repo_owner: 'test-owner',
-    repo_name: 'test-repo',
-    repo_branch: 'main',
-    enabled_claude: true,
-    enabled_codex: false,
-    enabled_gemini: false,
-    enabled_opencode: false,
-    ...overrides
-  };
-}
-
-// Helper function to assert successful response
-function expectSuccessResponse(response: any, expectedData?: any) {
-  expect(response.body).toHaveProperty('success', true);
-  if (expectedData) {
-    expect(response.body).toHaveProperty('data');
-    Object.entries(expectedData).forEach(([key, value]) => {
-      expect(response.body.data).toHaveProperty(key, value);
-    });
-  }
-}
-
-// Helper function to assert error response
-function expectErrorResponse(response: any, expectedMessage?: string) {
-  expect(response.body).toHaveProperty('success', false);
-  if (expectedMessage) {
-    expect(response.body).toHaveProperty('message', expectedMessage);
-  }
-}
+import {
+  createTestApp,
+  createTestSkillData,
+  expectSuccessResponse,
+  expectErrorResponse
+} from './utils/helpers';
 
 const app = createTestApp();
 
